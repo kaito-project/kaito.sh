@@ -1,0 +1,46 @@
+name: build
+on:
+  push:
+    branches:
+    - main
+  pull_request:
+    branches:
+    - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build the docs site with this tooling
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout tooling
+      uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+      with:
+        path: tooling
+        persist-credentials: false
+
+    - name: Checkout docs content
+      uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+      with:
+        repository: kaito-project/kaito
+        path: kaito
+        persist-credentials: false
+
+    - name: Overlay tooling onto docs content
+      run: cp -R tooling/package.json tooling/yarn.lock tooling/docusaurus.config.js tooling/babel.config.js tooling/src kaito/website/
+
+    - name: Setup Node
+      uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+      with:
+        node-version: 20.x
+
+    - name: Install dependencies
+      working-directory: kaito/website
+      run: yarn install --frozen-lockfile
+
+    - name: Build
+      working-directory: kaito/website
+      run: yarn build
