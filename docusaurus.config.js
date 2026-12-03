@@ -28,12 +28,12 @@ const config = {
     url: 'https://kaito-project.github.io',
     // Set the /<baseUrl>/ pathname under which your site is served
     // For GitHub pages deployment, it is often '/<projectName>/'
-    baseUrl: '/kaito/docs/',
+    baseUrl: '/kaito.sh/',
 
     // GitHub pages deployment config.
     // If you aren't using GitHub pages, you don't need these.
     organizationName: 'kaito-project', // Usually your GitHub org/user name.
-    projectName: 'kaito', // Usually your repo name.
+    projectName: 'kaito.sh', // Usually your repo name.
 
     onBrokenLinks: 'throw',
     onBrokenMarkdownLinks: 'warn',

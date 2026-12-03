@@ -1,18 +1,18 @@
-# KAITO documentation site tooling
+# KAITO documentation site
 
-This repository holds the [Docusaurus](https://docusaurus.io/) tooling that builds the KAITO documentation site at <https://kaito-project.github.io/kaito/docs/>.
+This repository builds and publishes the KAITO documentation site at <https://kaito-project.github.io/kaito.sh/>. It holds the [Docusaurus](https://docusaurus.io/) tooling only.
 
 The documentation content lives in [kaito-project/kaito](https://github.com/kaito-project/kaito) under `website/` (`docs/`, `versioned_docs/`, `versioned_sidebars/`, `versions.json`, `sidebars.js`, `static/`). Edit docs there, not here.
 
 ## How the site is built
 
-The `deploy-docs` workflow in `kaito-project/kaito` checks out this repository at a pinned commit, copies the files below into `website/`, and runs `yarn build`:
+The `deploy` workflow checks out the docs content from `kaito-project/kaito`, copies the files below into its `website/` directory, runs `yarn build`, and publishes the result to GitHub Pages:
 
 - `package.json`, `yarn.lock`
 - `docusaurus.config.js`, `babel.config.js`
 - `src/`
 
-After merging a change here, update the pinned commit in the `kaito` workflows to roll it out.
+It runs on every push to `main` here, hourly to pick up docs changes merged in `kaito-project/kaito`, and on manual dispatch. Pull requests are built but not published.
 
 ## Local preview
 
