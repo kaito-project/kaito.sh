@@ -28,12 +28,12 @@ const config = {
     url: 'https://kaito-project.github.io',
     // Set the /<baseUrl>/ pathname under which your site is served
     // For GitHub pages deployment, it is often '/<projectName>/'
-    baseUrl: '/kaito/docs/',
+    baseUrl: '/kaito.sh/',
 
     // GitHub pages deployment config.
     // If you aren't using GitHub pages, you don't need these.
     organizationName: 'kaito-project', // Usually your GitHub org/user name.
-    projectName: 'kaito', // Usually your repo name.
+    projectName: 'kaito.sh', // Usually your repo name.
 
     onBrokenLinks: 'throw',
     onBrokenMarkdownLinks: 'warn',
@@ -132,7 +132,7 @@ const config = {
                         ],
                     },
                 ],
-                copyright: `Copyright © ${new Date().getFullYear()} KAITO Project, Built with Docusaurus.`,
+                copyright: `Copyright © ${new Date().getFullYear()} KAITO Project, a Series of LF Projects, LLC For website terms of use, trademark policy and other project policies please see lfprojects.org/policies/.`,
             },
             prism: {
                 theme: prismThemes.github,
